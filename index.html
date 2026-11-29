@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arabesk 3D Parça Bulucu | Parçanı ara, bul</title>
-<meta name="description" content="Arabesk 3D parça bulucu: aradığın oto, motosiklet, beyaz eşya ve makine parçasını marka, model ya da parça adıyla ara. Bulduğun parçayı ürün koduyla WhatsApp'tan iste; listede yoksa 3D baskıyla yeniden üretiyoruz. Çayırova / Kocaeli · 0555 177 88 41">
+<meta name="description" content="Arabesk 3D parça bulucu: aradığın oto, motosiklet, beyaz eşya ve makine parçasını marka, model ya da parça adıyla ara. Bulduğun parçayı tek tıkla WhatsApp'tan iste; listede yoksa 3D baskıyla yeniden üretiyoruz. Çayırova / Kocaeli · 0555 177 88 41">
 <meta property="og:title" content="Arabesk 3D Parça Bulucu · Parçanı ara, bul">
-<meta property="og:description" content="Kırık ya da bulunmayan parçanı marka/modeline göre ara, kodunu WhatsApp'tan yaz. Listede yoksa 3D baskıyla üretiyoruz.">
+<meta property="og:description" content="Kırık ya da bulunmayan parçanı marka/modeline göre ara, tek tıkla WhatsApp'tan iste. Listede yoksa 3D baskıyla üretiyoruz.">
 <meta property="og:image" content="https://arabesk3d.com/img/logo.png">
 <meta property="og:url" content="https://arabesk3d.com/">
 <link rel="icon" href="img/logo.png">
@@ -92,7 +92,7 @@ button.clr{background:none;border:1px solid var(--ln);color:var(--ink);font:13px
 .kbody{padding:16px;display:flex;flex-direction:column;gap:6px}
 .brand{font:700 12px 'JetBrains Mono',monospace;color:var(--cy);letter-spacing:.04em}
 .kcard h3{font:400 26px/1.1 Anton,Impact,sans-serif;text-transform:uppercase;margin:0}
-.kod{font:700 13px 'JetBrains Mono',monospace;color:var(--ink);background:#000;border:1px solid var(--cy);padding:3px 8px;align-self:flex-start}
+.kod{font:400 9px 'JetBrains Mono',monospace;color:#4a4a4a;letter-spacing:.02em;align-self:flex-end;margin-top:2px;opacity:.8}
 .tur{font:13px 'JetBrains Mono',monospace;color:#bdbdbd}
 .more{font:13px 'JetBrains Mono',monospace;color:var(--cy)}
 .empty{grid-column:1/-1;border:1px dashed var(--gr);padding:30px;text-align:center;font:15px 'JetBrains Mono',monospace;color:#ccc}
@@ -153,7 +153,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <section id="parcalar" class="first"><div class="wrap">
   <h1>Parçanı ara</h1>
   <div class="panel" aria-label="Arama ve filtre">
-    <input id="q" type="search" placeholder="Ara: S-Max, torpido, ürün kodu..." autocomplete="off" aria-label="Parça ara">
+    <input id="q" type="search" placeholder="Ara: S-Max, torpido, kapı kolu..." autocomplete="off" aria-label="Parça ara">
     <div class="filters">
       <select id="f-kat" aria-label="Kategori"></select>
       <select id="f-marka" aria-label="Marka"></select>
@@ -193,9 +193,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   </div>
 </div></section>
 
-<footer><div class="wrap"><span>© Arabesk 3D · 3D Baskı Hizmetleri · Gebze / Kocaeli</span><span>Parça listesi güncellenme: 29.11.2026</span></div></footer>
+<footer><div class="wrap"><span>© Arabesk 3D · 3D Baskı Hizmetleri · Gebze / Kocaeli</span><span>Parça listesi güncellenme: 30.11.2026</span></div></footer>
 
-<dialog id="dlg" aria-label="Parça detayı"><button class="x" id="x" type="button" aria-label="Kapat">✕</button><div class="dlg"><div class="gal"><img class="main" id="dmain" alt=""><div class="thumbs" id="dthumbs"></div></div><div class="info"><span class="brand" id="dbrand"></span><h2 id="dtitle"></h2><span class="tur" id="dtur"></span><span class="kod" id="dkod" style="font-size:15px"></span><span style="color:#cfcfcf">Bu parça baskıya hazır. Aracınıza uygun olup olmadığını WhatsApp'tan birlikte kontrol edelim.</span><a class="btn light" id="dwa" target="_blank" rel="noopener"><svg><use href="#wa"/></svg><span>WhatsApp'tan iletişime geç<br><small style="font-weight:400">0555 177 88 41</small></span></a></div></div></dialog>
+<dialog id="dlg" aria-label="Parça detayı"><button class="x" id="x" type="button" aria-label="Kapat">✕</button><div class="dlg"><div class="gal"><img class="main" id="dmain" alt=""><div class="thumbs" id="dthumbs"></div></div><div class="info"><span class="brand" id="dbrand"></span><h2 id="dtitle"></h2><span class="tur" id="dtur"></span><span class="kod" id="dkod"></span><span style="color:#cfcfcf">Bu parça baskıya hazır. Aracınıza uygun olup olmadığını WhatsApp'tan birlikte kontrol edelim.</span><a class="btn light" id="dwa" target="_blank" rel="noopener"><svg><use href="#wa"/></svg><span>WhatsApp'tan iletişime geç<br><small style="font-weight:400">0555 177 88 41</small></span></a></div></div></dialog>
 
 <script>
 {
@@ -222,14 +222,14 @@ function render(){
     return `<button class="kcard" type="button" data-i="${i}">
       <div class="frame">${im?`<img src="${im}" alt="${esc(x.marka+' '+x.model+' '+x.parca)}" loading="lazy">`:`<div class="noimg">Fotoğraf yakında</div>`}</div>
       <div class="kbody"><span class="brand">${esc(x.marka.toLocaleUpperCase('tr'))} · ${esc(x.model.toLocaleUpperCase('tr'))}</span>
-      <h3>${esc(x.parca)}</h3>${x.grup?`<span class="tur">Parça türü: ${esc(x.grup)}</span>`:''}${x.kod?`<span class="kod">Kod: ${esc(x.kod)}</span>`:''}<span class="more">Görselleri gör ve iletişime geç →</span></div></button>`}).join(''):`<div class="empty">Bu aramada parça bulunamadı. Fotoğrafını WhatsApp'tan gönder, senin için çizip üretelim.</div>`;
+      <h3>${esc(x.parca)}</h3>${x.grup?`<span class="tur">Parça türü: ${esc(x.grup)}</span>`:''}${x.kod?`<span class="kod">${esc(x.kod)}</span>`:''}<span class="more">Görselleri gör ve iletişime geç →</span></div></button>`}).join(''):`<div class="empty">Bu aramada parça bulunamadı. Fotoğrafını WhatsApp'tan gönder, senin için çizip üretelim.</div>`;
 }
 function openItem(x){
   const ims=x.img.map(k=>IMG[k]).filter(Boolean);
   const show=j=>{$('dmain').src=ims[j]||'';$('dmain').alt=x.marka+' '+x.model+' '+x.parca;[...$('dthumbs').children].forEach((b,n)=>b.setAttribute('aria-current',n===j))};
   $('dthumbs').innerHTML=ims.length>1?ims.map((u,j)=>`<button type="button" data-j="${j}" aria-label="Görsel ${j+1}"><img src="${u}" alt=""></button>`).join(''):'';
   $('dbrand').textContent=x.marka.toLocaleUpperCase('tr')+' · '+x.model.toLocaleUpperCase('tr');
-  $('dtitle').textContent=x.parca;$('dtur').textContent=x.grup?'Parça türü: '+x.grup:'';$('dkod').textContent=x.kod?'Ürün kodu: '+x.kod:'';
+  $('dtitle').textContent=x.parca;$('dtur').textContent=x.grup?'Parça türü: '+x.grup:'';$('dkod').textContent=x.kod||'';
   $('dwa').href='https://wa.me/905551778841?text='+encodeURIComponent(`Merhaba, sitenizdeki parça için yazıyorum.\nÜrün kodu: ${x.kod||'-'}\nParça: ${x.marka} ${x.model} - ${x.parca}${x.grup?' ('+x.grup+')':''}`);
   show(0);$('dthumbs').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.j)};
   const d=$('dlg');if(d.showModal)d.showModal();else d.setAttribute('open','');
