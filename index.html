@@ -215,9 +215,11 @@ function render(){
   fill('marka',uniq(DATA.filter(x=>!v('kat')||x.kat===v('kat')),'marka'));
   fill('model',uniq(DATA.filter(x=>(!v('kat')||x.kat===v('kat'))&&(!v('marka')||x.marka===v('marka'))),'model'));
   const list=DATA.filter(x=>(!v('kat')||x.kat===v('kat'))&&(!v('marka')||x.marka===v('marka'))&&(!v('model')||x.model===v('model'))&&q.every(w=>{const t=norm([x.kod,x.marka,x.model,x.parca,x.grup,x.kat].join(' '));return t.includes(w)||t.replace(/[^a-z0-9]/g,'').includes(w.replace(/[^a-z0-9]/g,''))}));
-  $('count').textContent=`${list.length} / ${DATA.length} parça gösteriliyor`;
-  view=list;
-  $('grid').innerHTML=list.length?list.map((x,i)=>{
+  const aktif=q.length||v('kat')||v('marka')||v('model');
+  const shown=aktif?list:list.slice(0,6);
+  $('count').textContent=aktif?`${list.length} parça bulundu`:(DATA.length>6?`Toplam ${DATA.length} hazır parçadan 6'sı gösteriliyor · aramak için filtreleri kullan`:`${DATA.length} hazır parça`);
+  view=shown;
+  $('grid').innerHTML=shown.length?shown.map((x,i)=>{
     const im=IMG[x.img[0]];
     return `<button class="kcard" type="button" data-i="${i}">
       <div class="frame">${im?`<img src="${im}" alt="${esc(x.marka+' '+x.model+' '+x.parca)}" loading="lazy">`:`<div class="noimg">Fotoğraf yakında</div>`}</div>
